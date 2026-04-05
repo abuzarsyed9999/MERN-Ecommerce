@@ -14,24 +14,24 @@ app.use(express.json());
 // Database connection
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB connected successfully"))
+  .then(() => console.log(" MongoDB connected successfully"))
   .catch((err) => {
-    console.error("❌ MongoDB connection error:", err.message);
+    console.error(" MongoDB connection error:", err.message);
     process.exit(1);
   });
 
 // Simple test route
 app.get("/", (req, res) => {
-  res.send("🚀 Backend is running. Use /api/products");
+  res.send(" Backend is running. Use /api/products");
 });
 
 // Import product routes (make sure the path is correct)
 try {
   const productRoutes = require("./routes/products");
   app.use("/api/products", productRoutes);
-  console.log("✅ Product routes loaded");
+  console.log(" Product routes loaded");
 } catch (err) {
-  console.error("❌ Failed to load product routes:", err.message);
+  console.error(" Failed to load product routes:", err.message);
 }
 
 // 404 handler
@@ -47,5 +47,5 @@ app.use((err, req, res, next) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`🔥 Server running on http://localhost:${PORT}`);
+  console.log(` Server running on http://localhost:${PORT}`);
 });
